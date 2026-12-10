@@ -449,7 +449,7 @@ impl Codegen {
             Stmt::Print(e) => {
                 let v = self.lower_expr(func, e);
                 func.add_instr(Instr::Call(
-                    "printf".to_string(),
+                    Value::Global("printf".to_string()),
                     vec![
                         (Type::Long, Value::Global("fmt_int".to_string())),
                         (Type::Word, v),
